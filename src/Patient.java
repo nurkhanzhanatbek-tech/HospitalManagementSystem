@@ -43,7 +43,7 @@ public class Patient extends Person implements Billable {
         // Use decimal arithmetic so paying 0.30 after two charges of 0.10 and 0.20 clears the bill.
         BigDecimal balance = BigDecimal.valueOf(outstandingBalance);
         double total = balance.add(BigDecimal.valueOf(amount)).doubleValue();
-        if (!Double.isFinite(total)) {
+        if (!Double.isFinite(total) || total <= outstandingBalance) {
             return false;
         }
         outstandingBalance = total;
@@ -56,7 +56,11 @@ public class Patient extends Person implements Billable {
             return false;
         }
         BigDecimal balance = BigDecimal.valueOf(outstandingBalance);
-        outstandingBalance = balance.subtract(BigDecimal.valueOf(amount)).doubleValue();
+        double remaining = balance.subtract(BigDecimal.valueOf(amount)).doubleValue();
+        if (remaining >= outstandingBalance) {
+            return false;
+        }
+        outstandingBalance = remaining;
         return true;
     }
 

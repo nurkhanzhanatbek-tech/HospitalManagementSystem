@@ -26,6 +26,10 @@ public class DomainTest {
             check(!p.addCharge(x) && !p.payBill(x) && p.getOutstandingBalance() == 4000,
                     "Both operations rejected: " + x);
         }
+        check(!p.addCharge(1e-99) && p.getOutstandingBalance() == 4000,
+                "Charge too small to change balance rejected");
+        check(!p.payBill(1e-99) && p.getOutstandingBalance() == 4000,
+                "Payment too small to change balance rejected");
         Patient large = new Patient("Lee", 20, "Cold", Double.MAX_VALUE);
         check(!large.addCharge(Double.MAX_VALUE) && large.getOutstandingBalance() == Double.MAX_VALUE,
                 "Overflow prevented");

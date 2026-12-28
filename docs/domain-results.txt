@@ -9,6 +9,8 @@ PASS Both operations rejected: -1.0
 PASS Both operations rejected: NaN
 PASS Both operations rejected: Infinity
 PASS Both operations rejected: -Infinity
+PASS Charge too small to change balance rejected
+PASS Payment too small to change balance rejected
 PASS Overflow prevented
 PASS Full payment: 0
 PASS Decimal charges: 0.30

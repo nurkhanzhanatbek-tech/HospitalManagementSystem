@@ -53,12 +53,13 @@ In Bash, use `java -cp out Main < test/menu.txt` for the second command. Each co
 | 7 / 1 / 3000 | 4000 | 4000.0 |
 | 7 / 1 / 5000 | Reject and preserve 4000 | Rejected, 4000.0 |
 | Charge and pay 0, -1, NaN and both infinities | Reject all | All false, 4000.0 |
+| Charge or pay 1e-99 on 4000 | Reject amounts too small to change the balance | Both false, 4000.0 |
 | Add MAX_VALUE to MAX_VALUE | Prevent overflow | False, original balance retained |
+| Pay the full 4000 balance | Clear the bill | 0.0 |
+| Charge 0.10 and 0.20 on a zero balance, then pay 0.30 | Clear the balance | 0.0 |
 | 8 / 4 / Pediatric Neurology, then 4 and 3 | Updated doctor in both views | New value in both views |
 | 3 and 4 | Two departments, three visits and linked people | Correct lists, first visit Amina and Ali, room 201 at 09:00 |
 | 5 / 999, abc, 9 | Report errors and repeat | Unknown ID and two invalid menu messages, continued |
 | 6 / 4, 8 / 1 | Reject incorrect roles | Patient ID required, Doctor ID required |
 | Blank room | Reject missing details | IllegalArgumentException caught by test |
 | 0 | Normal exit | Goodbye, exit code 0 |
-
-| Charge 0.10 and 0.20, then pay 0.30 | Zero balance | 0.0 |
