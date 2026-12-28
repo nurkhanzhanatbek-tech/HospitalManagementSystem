@@ -1,6 +1,6 @@
 # HospitalManagementSystem
 
-A Java console application for managing fictional patients, doctors, departments, appointments and patient bills. All data lives in memory and resets on restart. Amounts are in KZT. This is a classroom demonstration using double as required by the assignment.
+This console program keeps track of three patients, three doctors and their appointments. It starts with fictional data each time you run it. All bills are in KZT.
 
 ## Run
 
@@ -13,20 +13,25 @@ javac --release 17 -d out src/*.java test/DomainTest.java
 java -cp out Main
 ```
 
-Use one line per answer. Patients have IDs 1–3 and doctors 4–6. Options 1–4 list patients, doctors, departments and appointments. Option 5 finds a person. Options 6 and 7 charge and pay a bill. Option 8 updates a specialization. Enter 0 to exit.
+## Try it
 
-Try 8, 4, Pediatric Neurology, then 4 on separate lines. The first appointment now shows the new specialty. Choose 3 to verify the department sees it too.
+Enter one answer per line. The first patient starts with a bill of 5000 KZT.
 
-## Design
+1. Choose 6, enter patient ID 1 and charge 2000. The balance becomes 7000.
+2. Choose 7, enter ID 1 and pay 3000. The balance drops to 4000.
+3. Try paying 5000. The program rejects it and keeps the balance at 4000.
+4. Choose 8, enter doctor ID 4 and type Pediatric Neurology. Check options 4 and 3. Both show the change because they use the same doctor.
+5. Enter 0 to exit.
 
-[UML domain diagram](docs/UML.pdf)
+## How the classes work
 
-- Person is the direct superclass of Patient and Doctor. Object is their indirect superclass. The shared static counter assigns each person an ID exactly once. Patient reads protected id directly and uses getters for the private name and age.
-- Main passes a mixed Person array to showPeople. Each displayInfo call selects the implementation for the actual object. Each class overrides Object.toString to supply its own text.
-- Billable exposes two operations. Patient checks amounts, prevents overflow and rejects overpayment without exposing a balance setter.
-- Department aggregates existing doctors. It copies the array so that replacing an external array element cannot change the roster. The doctor objects themselves are shared.
-- Appointment associates one existing doctor with one existing patient. It constructs and privately owns its immutable AppointmentDetails. The details cannot be supplied or replaced from outside.
-- Person.hasText has package visibility. Department and AppointmentDetails use it to reject blank input. Date and time are labels, checked for nonblank text only.
+[Class diagram](docs/UML.pdf)
+
+Patient and Doctor both extend Person directly. Their indirect superclass is Object. Both override toString() and displayInfo(). When Main loops over a Person array, Java chooses the right displayInfo() for each object. The subclasses can use the protected id but need getters for the private name and age.
+
+A department holds a group of doctors (aggregation). An appointment links an existing doctor and patient (association). It creates its own AppointmentDetails and keeps that reference private and final (composition).
+
+Patient implements Billable. Its balance has no setter. The field is a double as required, but the calculations use BigDecimal to avoid a tiny leftover balance on ordinary decimal payments. Person.hasText() is package-private so Department and AppointmentDetails can reuse it.
 
 ## Reproduce the tests
 
@@ -56,3 +61,4 @@ In Bash, use `java -cp out Main < test/menu.txt` for the second command. Each co
 | Blank room | Reject missing details | IllegalArgumentException caught by test |
 | 0 | Normal exit | Goodbye, exit code 0 |
 
+| Charge 0.10 and 0.20, then pay 0.30 | Zero balance | 0.0 |

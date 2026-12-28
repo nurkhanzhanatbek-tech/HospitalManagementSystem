@@ -14,23 +14,37 @@ public class Person {
         setAge(age);
     }
 
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public int getAge() { return age; }
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
 
     public final void setName(String name) {
-        if (hasText(name)) this.name = name.strip();
+        if (hasText(name)) {
+            this.name = name.strip();
+        }
     }
 
     public final void setAge(int age) {
-        if (age >= 0 && age <= 120) this.age = age;
+        if (age >= 0 && age <= 120) {
+            this.age = age;
+        }
     }
 
     static boolean hasText(String text) {
         return text != null && !text.isBlank();
     }
 
-    public void displayInfo() { System.out.println(this); }
+    public void displayInfo() {
+        System.out.println(this);
+    }
 
     @Override
     public String toString() {

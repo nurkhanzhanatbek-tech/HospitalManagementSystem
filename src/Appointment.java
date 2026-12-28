@@ -4,7 +4,9 @@ public class Appointment {
     private final AppointmentDetails details;
 
     public Appointment(Patient patient, Doctor doctor, String date, String time, String room) {
-        if (patient == null || doctor == null) throw new IllegalArgumentException("Both people are required");
+        if (patient == null || doctor == null) {
+            throw new IllegalArgumentException("Both people are required");
+        }
         this.patient = patient;
         this.doctor = doctor;
         this.details = new AppointmentDetails(date, time, room);

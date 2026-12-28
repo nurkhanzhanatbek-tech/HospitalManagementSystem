@@ -1,20 +1,33 @@
+import java.math.BigDecimal;
+
 public class Patient extends Person implements Billable {
     private String diagnosis = "Not assigned";
     private double outstandingBalance;
 
-    public Patient() { super(); }
+    public Patient() {
+        super();
+    }
 
     public Patient(String name, int age, String diagnosis, double balance) {
         super(name, age);
         setDiagnosis(diagnosis);
-        if (Double.isFinite(balance) && balance >= 0) outstandingBalance = balance;
+        if (Double.isFinite(balance) && balance >= 0) {
+            outstandingBalance = balance;
+        }
     }
 
-    public String getDiagnosis() { return diagnosis; }
-    public double getOutstandingBalance() { return outstandingBalance; }
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public double getOutstandingBalance() {
+        return outstandingBalance;
+    }
 
     public final void setDiagnosis(String diagnosis) {
-        if (hasText(diagnosis)) this.diagnosis = diagnosis.strip();
+        if (hasText(diagnosis)) {
+            this.diagnosis = diagnosis.strip();
+        }
     }
 
     private boolean validAmount(double amount) {
@@ -23,15 +36,27 @@ public class Patient extends Person implements Billable {
 
     @Override
     public boolean addCharge(double amount) {
-        if (!validAmount(amount) || !Double.isFinite(outstandingBalance + amount)) return false;
-        outstandingBalance += amount;
+        if (!validAmount(amount)) {
+            return false;
+        }
+
+        // Use decimal arithmetic so paying 0.30 after two charges of 0.10 and 0.20 clears the bill.
+        BigDecimal balance = BigDecimal.valueOf(outstandingBalance);
+        double total = balance.add(BigDecimal.valueOf(amount)).doubleValue();
+        if (!Double.isFinite(total)) {
+            return false;
+        }
+        outstandingBalance = total;
         return true;
     }
 
     @Override
     public boolean payBill(double amount) {
-        if (!validAmount(amount) || amount > outstandingBalance) return false;
-        outstandingBalance -= amount;
+        if (!validAmount(amount) || amount > outstandingBalance) {
+            return false;
+        }
+        BigDecimal balance = BigDecimal.valueOf(outstandingBalance);
+        outstandingBalance = balance.subtract(BigDecimal.valueOf(amount)).doubleValue();
         return true;
     }
 
@@ -42,5 +67,8 @@ public class Patient extends Person implements Billable {
     }
 
     @Override
-    public void displayInfo() { System.out.println(this); }
+    public void displayInfo() {
+        System.out.println(this);
+    }
+
 }

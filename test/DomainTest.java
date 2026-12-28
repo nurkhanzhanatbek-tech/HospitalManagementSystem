@@ -30,6 +30,10 @@ public class DomainTest {
         check(!large.addCharge(Double.MAX_VALUE) && large.getOutstandingBalance() == Double.MAX_VALUE,
                 "Overflow prevented");
         check(p.payBill(4000) && p.getOutstandingBalance() == 0, "Full payment: 0");
+        check(p.addCharge(0.1) && p.addCharge(0.2) && p.getOutstandingBalance() == 0.3,
+                "Decimal charges: 0.30");
+        check(p.payBill(0.3) && p.getOutstandingBalance() == 0,
+                "No remainder after decimal payment");
         try {
             new Appointment(p, d, "2027-01-01", "09:00", " ");
             throw new AssertionError("Blank room accepted");

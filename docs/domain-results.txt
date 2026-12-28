@@ -11,4 +11,6 @@ PASS Both operations rejected: Infinity
 PASS Both operations rejected: -Infinity
 PASS Overflow prevented
 PASS Full payment: 0
+PASS Decimal charges: 0.30
+PASS No remainder after decimal payment
 PASS Blank room rejected
