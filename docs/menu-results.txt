@@ -1,0 +1,128 @@
+Hospital directory
+Patient #1 | Amina Sadyk | age 32 | Migraine | balance 5000.0 KZT
+Patient #2 | Arman Beken | age 49 | Asthma | balance 8000.0 KZT
+Patient #3 | Dana Askar | age 27 | Anemia | balance 0.0 KZT
+Doctor #4 | Ali Nurin | age 44 | Neurology | salary 680000.0 KZT
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+First appointment before the change:
+Appointment: 2027-01-04 at 09:00 | room 201
+Patient #1 | Amina Sadyk | age 32 | Migraine | balance 5000.0 KZT
+Doctor #4 | Ali Nurin | age 44 | Neurology | salary 680000.0 KZT
+Same appointment after the change:
+Appointment: 2027-01-04 at 09:00 | room 201
+Patient #1 | Amina Sadyk | age 32 | Migraine | balance 5000.0 KZT
+Doctor #4 | Ali Nurin | age 44 | Clinical Neurology | salary 680000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Patient #1 | Amina Sadyk | age 32 | Migraine | balance 5000.0 KZT
+Patient #2 | Arman Beken | age 49 | Asthma | balance 8000.0 KZT
+Patient #3 | Dana Askar | age 27 | Anemia | balance 0.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Doctor #4 | Ali Nurin | age 44 | Clinical Neurology | salary 680000.0 KZT
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Department: Neurosciences
+Doctor #4 | Ali Nurin | age 44 | Clinical Neurology | salary 680000.0 KZT
+Department: Internal Medicine
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Appointment: 2027-01-04 at 09:00 | room 201
+Patient #1 | Amina Sadyk | age 32 | Migraine | balance 5000.0 KZT
+Doctor #4 | Ali Nurin | age 44 | Clinical Neurology | salary 680000.0 KZT
+Appointment: 2027-01-04 at 10:30 | room 104
+Patient #2 | Arman Beken | age 49 | Asthma | balance 8000.0 KZT
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Appointment: 2027-01-05 at 11:00 | room 106
+Patient #3 | Dana Askar | age 27 | Anemia | balance 0.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Doctor #4 | Ali Nurin | age 44 | Clinical Neurology | salary 680000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Amount in KZT: Transaction successful.
+Balance: 7000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Amount in KZT: Transaction successful.
+Balance: 4000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Amount in KZT: Transaction rejected. Check amount and balance.
+Balance: 4000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: New specialization: Specialization updated.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Appointment: 2027-01-04 at 09:00 | room 201
+Patient #1 | Amina Sadyk | age 32 | Migraine | balance 4000.0 KZT
+Doctor #4 | Ali Nurin | age 44 | Pediatric Neurology | salary 680000.0 KZT
+Appointment: 2027-01-04 at 10:30 | room 104
+Patient #2 | Arman Beken | age 49 | Asthma | balance 8000.0 KZT
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Appointment: 2027-01-05 at 11:00 | room 106
+Patient #3 | Dana Askar | age 27 | Anemia | balance 0.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Department: Neurosciences
+Doctor #4 | Ali Nurin | age 44 | Pediatric Neurology | salary 680000.0 KZT
+Department: Internal Medicine
+Doctor #5 | Sara Omir | age 38 | Pulmonology | salary 620000.0 KZT
+Doctor #6 | Emil Bek | age 41 | Hematology | salary 650000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Unknown ID.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Invalid menu option.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Invalid menu option.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Patient ID required.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Doctor ID required.
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Amount in KZT: Transaction rejected. Check amount and balance.
+Balance: 4000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Amount in KZT: Transaction rejected. Check amount and balance.
+Balance: 4000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Person ID: Patient #1 | Amina Sadyk | age 32 | Migraine | balance 4000.0 KZT
+
+1 Patients | 2 Doctors | 3 Departments | 4 Appointments
+5 Find by ID | 6 Charge | 7 Pay | 8 Change specialization | 0 Exit
+Choice: Goodbye.

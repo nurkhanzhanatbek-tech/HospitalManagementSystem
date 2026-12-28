@@ -1,0 +1,14 @@
+PASS Shared IDs 1, 2, 3, 4
+PASS Constructor defaults
+PASS Invalid setters preserve values
+PASS Charge: 7000
+PASS Payment: 4000
+PASS Overpayment rejected: 4000
+PASS Both operations rejected: 0.0
+PASS Both operations rejected: -1.0
+PASS Both operations rejected: NaN
+PASS Both operations rejected: Infinity
+PASS Both operations rejected: -Infinity
+PASS Overflow prevented
+PASS Full payment: 0
+PASS Blank room rejected
